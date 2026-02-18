@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía - Investigación de Mercados y Organización de Eventos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #0A0E17;
+    color: #D6D3CC;
+    overflow-x: hidden;
+  }
+
+  .infografia {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 50px 28px 60px;
+    position: relative;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  .infografia::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .infografia > * { position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(192,155,94,0.15);
+  }
+
+  .header .institution {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(192,155,94,0.6);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #C09B5E, #E8CC8C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header .subtitle {
+    font-size: 15px;
+    color: #727580;
+    max-width: 620px;
+    margin: 14px auto 0;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .header .subtitle strong {
+    color: #9CA0AC;
+    font-weight: 500;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .section-label .num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid #C09B5E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #C09B5E;
+    flex-shrink: 0;
+  }
+
+  .section-label h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* ── DEFINITION BOX ── */
+  .definition-box {
+    background: linear-gradient(135deg, rgba(192,155,94,0.06), rgba(192,155,94,0.02));
+    border-left: 3px solid #C09B5E;
+    padding: 22px 26px;
+    margin-bottom: 40px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .definition-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #A9ABB2;
+  }
+
+  .definition-box .cite {
+    font-size: 12px;
+    color: #6B6E78;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ── BENEFITS GRID ── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px 20px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(192,155,94,0.25);
+  }
+
+  .benefit-card .b-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(192,155,94,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .benefit-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #C09B5E;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .benefit-card p {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #888B94;
+    font-weight: 300;
+  }
+
+  /* ── RELATION DIAGRAM ── */
+  .relation-section {
+    margin-bottom: 56px;
+  }
+
+  .relation-diagram {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+    background: rgba(255,255,255,0.015);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 32px 20px;
+  }
+
+  .rel-col {
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .rel-col .rel-icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .rel-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .rel-col:nth-child(1) h4 { color: #C09B5E; }
+  .rel-col:nth-child(3) h4 { color: #5A9BBF; }
+  .rel-col:nth-child(5) h4 { color: #7BBF72; }
+
+  .rel-col ul {
+    list-style: none;
+    text-align: left;
+  }
+
+  .rel-col ul li {
+    font-size: 11.5px;
+    color: #888B94;
+    padding: 4px 0;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .rel-arrow {
+    font-size: 22px;
+    color: rgba(192,155,94,0.4);
+    font-weight: 300;
+    text-align: center;
+  }
+
+  /* ── TYPES SECTION ── */
+  .types-section {
+    margin-bottom: 56px;
+  }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .type-card {
+    border-radius: 14px;
+    padding: 26px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .type-card.masivo {
+    background: linear-gradient(160deg, rgba(192,155,94,0.08), rgba(192,155,94,0.01));
+    border: 1px solid rgba(192,155,94,0.12);
+  }
+
+  .type-card.privado {
+    background: linear-gradient(160deg, rgba(90,155,191,0.08), rgba(90,155,191,0.01));
+    border: 1px solid rgba(90,155,191,0.12);
+  }
+
+  .type-card .t-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .type-card .t-header span { font-size: 24px; }
+
+  .type-card .t-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .type-card.masivo .t-header h4 { color: #C09B5E; }
+  .type-card.privado .t-header h4 { color: #5A9BBF; }
+
+  .type-card p {
+    font-size: 12.5px;
+    color: #888B94;
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+
+  .type-card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .type-card .tags span {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .type-card.masivo .tags span {
+    background: rgba(192,155,94,0.1);
+    color: #C09B5E;
+  }
+
+  .type-card.privado .tags span {
+    background: rgba(90,155,191,0.1);
+    color: #5A9BBF;
+  }
+
+  /* ── PROCESS SECTION ── */
+  .process-section {
+    margin-bottom: 56px;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .p-step {
+    display: flex;
+    gap: 14px;
+    padding: 18px 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    transition: border-color 0.3s;
+  }
+
+  .p-step:hover { border-color: rgba(192,155,94,0.15); }
+
+  .p-step .s-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #C09B5E, #9E7D47);
+    color: #0A0E17;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-step h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #E0DDD6;
+    margin-bottom: 4px;
+  }
+
+  .p-step p {
+    font-size: 11.5px;
+    color: #727580;
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  /* ── SIM KEY ── */
+  .sim-key {
+    background: linear-gradient(135deg, rgba(192,155,94,0.04), rgba(123,191,114,0.04));
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 56px;
+  }
+
+  .sim-key h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .sim-key-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .sim-key-item .k-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #C09B5E;
+    line-height: 1.1;
+  }
+
+  .sim-key-item .k-label {
+    font-size: 11px;
+    color: #6B6E78;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding-top: 28px;
+    border-top: 1px solid rgba(192,155,94,0.08);
+  }
+
+  .footer .credit {
+    font-size: 13px;
+    color: #C09B5E;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .footer .refs {
+    font-size: 10.5px;
+    color: #4A4D56;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 750px) {
+    .header h1 { font-size: 32px; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .relation-diagram { grid-template-columns: 1fr; gap: 16px; }
+    .rel-arrow { transform: rotate(90deg); }
+    .types-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .sim-key-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: white; color: #222; }
+    .benefit-card, .type-card, .p-step, .sim-key { border-color: #ccc; background: #f9f9f9; }
+    .header h1 { color: #222; }
+    .header h1 em { -webkit-text-fill-color: #8B6D2F; color: #8B6D2F; }
+  }
+</style>
+</head>
+<body>
+<div class="infografia">
+
+  <!-- HEADER -->
+  <header class="header">
+    <p class="institution">Instituto Suizo &bull; Maestría</p>
+    <h1>Investigación de Mercados<br>y <em>Organización de Eventos</em></h1>
+    <p class="subtitle">La investigación de mercados es <strong>el proceso de búsqueda, recogida, tratamiento y análisis de la información</strong> relativa al mercado, con la finalidad de proporcionar conocimiento útil para la toma de decisiones estratégicas en la organización de eventos masivos y privados.</p>
+  </header>
+
+  <!-- DEFINITION -->
+  <div class="definition-box">
+    <p>"El sistema de información de marketing proporciona a la organización los datos necesarios para <strong>conocer su entorno, sus públicos y su competencia</strong>, y constituye la base sobre la cual se fundamentan las decisiones de planificación estratégica, incluyendo la gestión de productos culturales, la fijación de precios, la distribución y la comunicación."</p>
+    <p class="cite">— Leal, A. y Quero, M. J. (2011). Manual de marketing y comunicación cultural. Cap. 7, pp. 265-275.</p>
+  </div>
+
+  <!-- SECTION 1: BENEFITS -->
+  <div class="section-label">
+    <div class="num">1</div>
+    <h2>Beneficios de la Investigación de Mercados</h2>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="b-icon">🎯</div>
+      <h3>Conocimiento del público objetivo</h3>
+      <p>Identifica gustos, preferencias, necesidades y hábitos de consumo del público, lo que permite diseñar eventos que conecten emocionalmente con los asistentes y generen experiencias memorables.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">📊</div>
+      <h3>Toma de decisiones informadas</h3>
+      <p>Proporciona datos cuantitativos y cualitativos que reducen la incertidumbre al definir precios, ubicación, temáticas, fecha de celebración y selección de proveedores.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">💡</div>
+      <h3>Detección de oportunidades</h3>
+      <p>Identifica nichos desatendidos y tendencias emergentes que pueden aprovecharse para crear propuestas de eventos innovadoras y diferenciadas en el mercado.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">🏆</div>
+      <h3>Ventaja competitiva y posicionamiento</h3>
+      <p>Analiza la competencia para conocer qué funciona en el mercado, logrando posicionar el evento con una propuesta de valor única (Coca, 2007; Quintero, s.f.).</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">💰</div>
+      <h3>Optimización de recursos</h3>
+      <p>Permite asignar el presupuesto de manera eficiente, invirtiendo en los aspectos que generan mayor impacto y evitando gastos innecesarios en logística y publicidad.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="b-icon">⚠️</div>
+      <h3>Reducción de riesgos</h3>
+      <p>Anticipa problemas como baja asistencia, rechazo de precios o inadecuación del espacio, permitiendo implementar planes de contingencia oportunos.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: RELATION -->
+  <div class="section-label">
+    <div class="num">2</div>
+    <h2>Relación con la Organización de Eventos</h2>
+  </div>
+
+  <div class="relation-diagram">
+    <div class="rel-col">
+      <span class="rel-icon">🔍</span>
+      <h4>Investigar</h4>
+      <ul>
+        <li>◆ Encuestas y focus groups</li>
+        <li>◆ Análisis de competencia</li>
+        <li>◆ Segmentación del público</li>
+        <li>◆ Estudio de precios</li>
+        <li>◆ Observación del entorno</li>
+      </ul>
+    </div>
+    <div class="rel-arrow">→</div>
+    <div class="rel-col">
+      <span class="rel-icon">⚙️</span>
+      <h4>Planificar</h4>
+      <ul>
+        <li>◆ Mix marketing (4P's)</li>
+        <li>◆ Selección de sede y fecha</li>
+        <li>◆ Estrategia de comunicación</li>
+        <li>◆ Política de precios</li>
+        <li>◆ Plan operativo y logístico</li>
+      </ul>
+    </div>
+    <div class="rel-arrow">→</div>
+    <div class="rel-col">
+      <span class="rel-icon">🎉</span>
+      <h4>Ejecutar y evaluar</h4>
+      <ul>
+        <li>◆ Afluencia estimada lograda</li>
+        <li>◆ Satisfacción del público</li>
+        <li>◆ Retorno de inversión positivo</li>
+        <li>◆ Posicionamiento de marca</li>
+        <li>◆ Fidelización de asistentes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="definition-box" style="margin-top: 24px;">
+    <p>La selección del espacio y la fecha de celebración son decisiones estratégicas que deben basarse en un <strong>análisis previo de la demanda, la accesibilidad, la competencia de eventos simultáneos y la capacidad logística</strong>, según lo establecido por los modelos de gestión de eventos profesionales.</p>
+    <p class="cite">— De la Serna, M. y Escudero, M. (2017). Guía de organización de congresos, eventos feriales y exposiciones, pp. 33-44.</p>
+  </div>
+
+  <!-- SECTION 3: TYPES -->
+  <div class="section-label">
+    <div class="num">3</div>
+    <h2>Aplicación según Tipo de Evento</h2>
+  </div>
+
+  <div class="types-grid">
+    <div class="type-card masivo">
+      <div class="t-header">
+        <span>🏟️</span>
+        <h4>Eventos Masivos</h4>
+      </div>
+      <p>La investigación de mercados es indispensable para estimar afluencia, definir precios accesibles, seleccionar artistas o atracciones, planificar logística de seguridad y diseñar campañas de comunicación ATL y BTL a gran escala. Ejemplo: Tierra Groove en Ixmiquilpan ha logrado sold out en ediciones anteriores gracias a su estrategia de precios por fases y posicionamiento en redes sociales.</p>
+      <div class="tags">
+        <span>Festivales musicales</span>
+        <span>Ferias patronales</span>
+        <span>Conciertos</span>
+        <span>Exposiciones</span>
+        <span>Carnavales</span>
+      </div>
+    </div>
+    <div class="type-card privado">
+      <div class="t-header">
+        <span>🥂</span>
+        <h4>Eventos Privados</h4>
+      </div>
+      <p>Permite personalizar la experiencia del cliente, seleccionar menús adecuados al perfil de los invitados, elegir el lugar ideal y gestionar proveedores. Según Escalante y Márquez (2015), un plan de marketing estratégico incrementa la participación de mercado en empresas de banquetes y eventos.</p>
+      <div class="tags">
+        <span>Bodas</span>
+        <span>Banquetes</span>
+        <span>Cenas ejecutivas</span>
+        <span>Eventos corporativos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: PROCESS -->
+  <div style="margin-top: 56px;">
+    <div class="section-label">
+      <div class="num">4</div>
+      <h2>Proceso de Investigación Aplicado a Eventos</h2>
+    </div>
+
+    <div class="process-steps">
+      <div class="p-step">
+        <div class="s-num">1</div>
+        <div>
+          <h4>Definir el problema u oportunidad</h4>
+          <p>¿Qué tipo de evento prefiere el público? ¿Cuánto está dispuesto a pagar? ¿Qué ubicación es más conveniente? ¿Qué fechas tienen menor competencia?</p>
+        </div>
+      </div>
+      <div class="p-step">
+        <div class="s-num">2</div>
+        <div>
+          <h4>Diseñar la investigación</h4>
+          <p>Seleccionar métodos cuantitativos (encuestas, datos de ventas anteriores) y cualitativos (entrevistas, observación directa, focus groups).</p>
+        </div>
+      </div>
+      <div class="p-step">
+        <div class="s-num">3</div>
+        <div>
+          <h4>Recopilar y analizar datos</h4>
+          <p>Ejecutar la investigación de campo, tabular resultados, cruzar variables y extraer hallazgos relevantes para la planeación del evento.</p>
+        </div>
+      </div>
+      <div class="p-step">
+        <div class="s-num">4</div>
+        <div>
+          <h4>Aplicar al Mix Marketing del evento</h4>
+          <p>Traducir los datos en decisiones concretas sobre Producto, Precio, Plaza y Promoción para maximizar el impacto y la rentabilidad del evento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY INSIGHT -->
+  <div class="sim-key" style="margin-top: 56px;">
+    <h3>La comunicación y la investigación en el evento cultural</h3>
+    <div class="sim-key-grid">
+      <div class="sim-key-item">
+        <div class="k-val">4P's</div>
+        <div class="k-label">Variables del Mix Marketing</div>
+      </div>
+      <div class="sim-key-item">
+        <div class="k-val">ATL + BTL</div>
+        <div class="k-label">Estrategias de comunicación</div>
+      </div>
+      <div class="sim-key-item">
+        <div class="k-val">SIM</div>
+        <div class="k-label">Sistema de Información de Marketing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="credit">Mercadotecnia y Relaciones Públicas Aplicadas a la Comercialización de Eventos &mdash; Instituto Suizo</p>
+    <p class="refs">
+      Fuentes: Leal, A. y Quero, M. J. (2011). <em>Manual de marketing y comunicación cultural</em>, Cap. 7, pp. 265-275. Universidad de Cádiz. &bull;
+      Escalante, K. y Márquez, M. (2015). <em>Desarrollo de un plan de marketing estratégico para "4M Banquetes y Eventos"</em>, Cap. 2, pp. 7-17. UPS, Ecuador. &bull;
+      Coca, M. (2007). Importancia y concepto del posicionamiento. <em>Perspectivas</em>, (20), 105-114. &bull;
+      De la Serna, M. y Escudero, M. (2017). <em>Guía de organización de congresos, eventos feriales y exposiciones</em>, pp. 33-44. &bull;
+      Castelló, A. (2011). La definición del público objetivo en el briefing de medios. III Congreso Internacional Latina de Comunicación Social. &bull;
+      Mejía, J. F. (2011). De la persuasión a la relación. <em>Signo y Pensamiento</em>, 31(59), 78-91. &bull;
+      Quintero, C. (s.f.). Estrategias de marca y posicionamiento. <em>Pymes on line</em>, 1-17.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
